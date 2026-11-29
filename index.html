@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Links</title>
+  <meta name="description" content="Alle meine Links an einem Ort.">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Ich setze das Theme sofort, damit die Seite nicht kurz im falschen Modus aufblitzt.
+    // Gespeicherte Wahl zuerst, sonst die Systemeinstellung.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      var system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = saved || system;
+    })();
+  </script>
+</head>
+<body>
+  <!-- Ich zeichne hier per Skript die gestempelten Kreuze im Hintergrund. -->
+  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+
+  <main class="card">
+    <!-- Ich zeige oben rechts meinen Hell/Dunkel-Schalter. -->
+    <div class="topbar">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Hell/Dunkel umschalten" title="Hell/Dunkel umschalten">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+    </div>
+
+    <!-- Ich fülle Profilbild, Bio und Socials aus links.js. Der Schriftzug wechselt mit dem Theme. -->
+    <header class="profile">
+      <div class="avatar" id="avatar" aria-hidden="true"></div>
+      <h1 class="name">
+        <img class="on-light" id="name" src="name-light.png" alt="" width="604" height="209">
+        <img class="on-dark" src="name-dark.png" alt="" width="604" height="209" aria-hidden="true">
+      </h1>
+      <p class="bio" id="bio"></p>
+      <nav class="socials" id="socials" aria-label="Socials"></nav>
+    </header>
+
+    <!-- Ich fülle die Projektkarten aus links.js. -->
+    <section class="projects" id="projects-section" aria-label="Projekte">
+      <ul class="project-list" id="projects"></ul>
+    </section>
+
+    <footer class="foot">
+      <span>selbst gebaut · keine Werbung ✿</span>
+    </footer>
+  </main>
+
+  <!-- Ich lade zuerst die Symbole, dann meine Inhalte und zuletzt den Aufbau der Seite. -->
+  <script src="icons.js"></script>
+  <script src="links.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
